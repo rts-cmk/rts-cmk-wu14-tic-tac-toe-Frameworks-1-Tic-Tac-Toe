@@ -1,7 +1,10 @@
+// Nået til at gå tictactoe delen igennem.
+
 import { useState, useEffect } from "react";
 import Board from "./Board";
 import GameOver from "./GameOver";
 import GameState from "./GameState";
+import Reset from "./Reset";
 
 
 
@@ -27,6 +30,14 @@ const winningCombinations = [
 
 function checkWinner(tiles, setStrikeClass, setGameState) {
     for(const {combo, strikeClass} of winningCombinations){
+
+    const areAllTilesFilledIn = tiles.every(tile => tile !== null);
+    if(areAllTilesFilledIn) {
+      setGameState(GameState.draw);
+      return;
+    }
+
+
     const tileValue1 = tiles[combo[0]];  
     const tileValue2 = tiles[combo[1]]; 
     const tileValue3 = tiles[combo[2]]; 
@@ -55,6 +66,10 @@ function TicTacToe() {
     const [gameState, setGameState] = useState(GameState.inProgess);
 
     const handleTileClick = (index)=> {
+      if(gameState !== GameState.inProgess) {
+        return;
+      }
+
       if(tiles[index] !== null) {
         return;
       }
@@ -83,7 +98,8 @@ function TicTacToe() {
           onTileClick={handleTileClick}
           strikeClass={strikeClass}
         />
-        <GameOver gameState={gameState} />  
+        <GameOver gameState={gameState} />
+        <Reset gameState={gameState} />  
       </div>
 
     );
